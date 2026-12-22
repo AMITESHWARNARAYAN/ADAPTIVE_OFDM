@@ -1,0 +1,10 @@
+Metric,FPGA Implementation,ASIC Implementation
+Target Technology,Xilinx 7-Series (XC7A35T),SkyWater 130nm HD (sky130_fd_sc_hd)
+Core Standard Cell / Logic Area,"13,053 LUTs (6-LUT architecture)","542,048.62 um^2 (0.542 mm^2)"
+Sequential Registers (FFs),"10,124 Flip-Flops (FDRE/FDCE/FDPE)","9,728 D-Flip-Flops (edfxtp_1)"
+Arithmetic Units,8 DSP48E1 slices (dedicated),"Mapped standard-cell logic (4,185 AND/NAND/XOR cells)"
+Clock Period (T_clk),9.52 ns (Timing Met),"40.00 ns (Pre-layout unbuffered, Slack: +1.81 ns)"
+Maximum Clock Frequency (f_max),105.0 MHz,"26.2 MHz (Conservative TT, 25C, 1.80V)"
+Total Power Dissipation (P_total),112.4 mW (Est. Vivado/Yosys @ 50MHz),67.3 mW (OpenROAD/OpenSTA @ 25MHz)
+Static / Leakage Power,42.0 mW (FPGA quiescent power),0.169 uW (Ultra-low static leakage)
+Dynamic Power (Combinational + Seq),70.4 mW,"67.3 mW (Internal: 41.1 mW, Switching: 26.3 mW)"

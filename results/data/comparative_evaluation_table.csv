@@ -1,0 +1,16 @@
+Channel Condition,Metric / Parameter,Baseline Fixed Transceiver,Proposed Adaptive Transceiver,Hardware / System Benefit
+Low SNR (0 - 9 dB),Operating Parameters,64-QAM | 16-bit | Static FFT,QPSK | 8-bit | Masked FFT,Channel noise masks quantization; avoids packet loss
+Low SNR (0 - 9 dB),Bit Error Rate (BER),BER ~ 0.35 - 0.12 (FAILED TARGET),BER < 1.0e-3 (TARGET MET),Reliable link maintained without link collapse
+Low SNR (0 - 9 dB),Useful Throughput,0.0 Mbps (100% packet error rate),8.82 Mbps (96 useful bits / 10.88 us),+100% effective throughput recovery
+Low SNR (0 - 9 dB),ASIC Power Dissipation,67.3 mW,38.6 mW (-42.6% dynamic reduction),75% multiplier operand switching elimination
+Low SNR (0 - 9 dB),Energy per Useful Bit,Infinite (0 valid bits received),4.38 nJ / useful bit,Optimal low-power robust communication
+Medium SNR (10 - 17 dB),Operating Parameters,64-QAM | 16-bit | Static FFT,16-QAM | 12-bit | Dynamic Datapath,Right-sized precision for 16-QAM distance
+Medium SNR (10 - 17 dB),Bit Error Rate (BER),BER ~ 4.2e-2 (FAILED TARGET),BER = 6.25e-4 (TARGET MET),Meets 10^-3 requirement at 14 dB
+Medium SNR (10 - 17 dB),Useful Throughput,0.0 Mbps (excessive symbol errors),17.65 Mbps (192 useful bits / 10.88 us),2x throughput over QPSK mode
+Medium SNR (10 - 17 dB),ASIC Power Dissipation,67.3 mW,50.8 mW (-24.5% power reduction),43.8% multiplier switching reduction
+Medium SNR (10 - 17 dB),Energy per Useful Bit,Infinite (corrupted packets),2.88 nJ / useful bit,34.7% energy reduction vs 16-bit baseline
+High SNR (>= 18 dB),Operating Parameters,64-QAM | 16-bit | Static FFT,64-QAM | 16-bit | Full Datapath,Full spectral efficiency engaged
+High SNR (>= 18 dB),Bit Error Rate (BER),BER < 1.0e-4 (TARGET MET),BER < 1.0e-4 (TARGET MET),Identical clean constellation recovery
+High SNR (>= 18 dB),Useful Throughput,26.47 Mbps (288 useful bits / 10.88 us),26.47 Mbps (288 useful bits / 10.88 us),Maximum throughput achieved (3x QPSK)
+High SNR (>= 18 dB),ASIC Power Dissipation,67.3 mW,67.3 mW,Zero penalty when full precision required
+High SNR (>= 18 dB),Energy per Useful Bit,2.54 nJ / useful bit,2.54 nJ / useful bit,Lowest energy per bit via high throughput
