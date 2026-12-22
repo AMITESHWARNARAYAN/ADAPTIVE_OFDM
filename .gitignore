@@ -1,0 +1,22 @@
+# Simulation outputs
+*.vcd
+*.vvp
+*.log
+
+# Python environment & cache
+.venv/
+__pycache__/
+*.pyc
+.streamlit/
+
+# Local EDA files
+synthesis/pdk/
+synthesis/*.log
+synthesis/*.gds
+synthesis/*_netlist_*.v
+scratch/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp
