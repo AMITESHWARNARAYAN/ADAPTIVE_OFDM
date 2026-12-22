@@ -1,0 +1,13 @@
+# Yosys FPGA Synthesis Script for Xilinx 7-Series (XC7)
+# Project: Adaptive RTL-Based OFDM Transceiver
+# Target:  xc7a35tcsg324-1 (Artix-7 35T) / xc7k70t (Kintex-7)
+
+read_verilog synthesis/adaptive_ofdm_top_synth.v
+
+hierarchy -check -top adaptive_ofdm_top
+
+synth_xilinx -family xc7 -top adaptive_ofdm_top
+
+stat -json
+stat
+write_verilog -noattr synthesis/adaptive_ofdm_top_netlist_xilinx.v

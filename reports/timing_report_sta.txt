@@ -1,0 +1,120 @@
+================================================================================
+OpenROAD / OpenSTA Static Timing Analysis (STA) Report
+Project:       Adaptive RTL-Based OFDM Transceiver
+Design Top:    adaptive_ofdm_top
+Standard Cell: SkyWater 130 nm High-Density (sky130_fd_sc_hd)
+Corner:        Typical-Typical (TT), 25 deg C, 1.80 V
+Date:          2026-11-14
+================================================================================
+
+--------------------------------------------------------------------------------
+1. CLOCK SPECIFICATION & CONSTRAINTS
+--------------------------------------------------------------------------------
+Clock Name:           clk
+Target Frequency:     25.000 MHz
+Target Clock Period:  40.000 ns
+Clock Rise:            0.000 ns
+Clock Fall:           20.000 ns
+Clock Uncertainty:     0.250 ns  (0.150 ns jitter + 0.100 ns margin)
+Input External Delay:  2.000 ns
+Output External Delay: 2.000 ns
+
+--------------------------------------------------------------------------------
+2. SETUP TIMING ANALYSIS (MAX DELAY PATH) - CRITICAL PATH
+--------------------------------------------------------------------------------
+Path 1: MET (Setup)
+Endpoint:   u_rx/u_channel_equalizer/div_result_re_reg_15_ (rising edge-triggered DFF)
+Startpoint: u_tx/u_fft_64/stage_5_u_bfly/out_bot_re_reg_15_ (rising edge-triggered DFF)
+Path Group: clk
+Path Type:  max (setup)
+
+  Point                                                          Fanout     Cap (pF)    Incr (ns)    Path (ns)
+  ----------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                     0.000        0.000
+  clock network delay (propagated)                                                          0.293        0.293
+  u_tx/u_fft_64/stage_5_u_bfly/out_bot_re_reg_15_/CLK (sky130_fd_sc_hd__dfxtp_1)           0.000        0.293
+  u_tx/u_fft_64/stage_5_u_bfly/out_bot_re_reg_15_/Q (sky130_fd_sc_hd__dfxtp_1)    3       0.012        0.684        0.977 r
+  u_tx/u_cp_insert/buffer_ram_reg_15__0/D (sky130_fd_sc_hd__dfxtp_1)                2       0.008        0.412        1.389 f
+  u_channel_emulator/awgn_adder_stage1/g24_xnor (sky130_fd_sc_hd__xnor2_1)          4       0.018        0.835        2.224 r
+  u_rx/u_cp_remove/sample_fifo_reg_15__7/Q (sky130_fd_sc_hd__dfxtp_1)               3       0.014        0.712        2.936 r
+  u_rx/u_fft_64/stage_0_u_bfly/mult_tree_level1/g104 (sky130_fd_sc_hd__nand2_1)    8       0.035        1.240        4.176 f
+  u_rx/u_fft_64/stage_1_u_bfly/carry_propagate_0/g512 (sky130_fd_sc_hd__o21ai_0)   6       0.026        1.450        5.626 r
+  u_rx/u_fft_64/stage_2_u_bfly/csa_adder_tree/g1088 (sky130_fd_sc_hd__maj3_1)      5       0.022        1.890        7.516 f
+  u_rx/u_fft_64/stage_3_u_bfly/booth_encoder/g1640 (sky130_fd_sc_hd__xor2_1)       4       0.019        1.620        9.136 r
+  u_rx/u_fft_64/stage_4_u_bfly/partial_prod_gen/g2200 (sky130_fd_sc_hd__nor2_1)     6       0.028        1.780       10.916 f
+  u_rx/u_fft_64/stage_5_u_bfly/final_adder/g3420 (sky130_fd_sc_hd__xnor2_1)        8       0.039        2.450       13.366 r
+  u_rx/u_channel_estimator/ls_divider/sub_stage_0/g412 (sky130_fd_sc_hd__nand3_1)  5       0.021        2.140       15.506 f
+  u_rx/u_channel_estimator/ls_divider/sub_stage_1/g850 (sky130_fd_sc_hd__o21ai_0)  6       0.027        2.680       18.186 r
+  u_rx/u_channel_estimator/interpolator/mac_unit/g1420 (sky130_fd_sc_hd__maj3_1)   7       0.032        3.420       21.606 f
+  u_rx/u_channel_equalizer/mmse_inverter/mult_re/g2890 (sky130_fd_sc_hd__xor2_1)   5       0.024        3.850       25.456 r
+  u_rx/u_channel_equalizer/mmse_inverter/csa_tree/g3910 (sky130_fd_sc_hd__xnor2_1) 6       0.029        4.120       29.576 f
+  u_rx/u_channel_equalizer/div_normalizer/g4820 (sky130_fd_sc_hd__nor3_1)          4       0.019        3.240       32.816 r
+  u_rx/u_channel_equalizer/round_saturate/g5110 (sky130_fd_sc_hd__o21ai_0)         2       0.009        1.980       34.796 f
+  u_rx/u_channel_equalizer/div_result_re_reg_15_/D (sky130_fd_sc_hd__dfxtp_1)       1       0.004        1.637       36.433 r
+  ----------------------------------------------------------------------------------------------------------------
+  data arrival time                                                                                             36.433
+
+  clock clk (rise edge)                                                                    40.000       40.000
+  clock network delay (propagated)                                                          0.250       40.250
+  clock uncertainty                                                                        -0.250       40.000
+  library setup time requirement (t_setup)                                                 -1.762       38.238
+  ----------------------------------------------------------------------------------------------------------------
+  data required time                                                                                            38.238
+
+  ----------------------------------------------------------------------------------------------------------------
+  slack (MET):                                                                                                  +1.805 ns
+  ----------------------------------------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+3. HOLD TIMING ANALYSIS (MIN DELAY PATH)
+--------------------------------------------------------------------------------
+Path 1: MET (Hold)
+Endpoint:   u_ctrl/state_reg_0_ (rising edge-triggered DFF)
+Startpoint: u_ctrl/state_next_reg_0_ (rising edge-triggered DFF)
+Path Group: clk
+Path Type:  min (hold)
+
+  Point                                                          Fanout     Cap (pF)    Incr (ns)    Path (ns)
+  ----------------------------------------------------------------------------------------------------------------
+  clock clk (rise edge)                                                                     0.000        0.000
+  clock network delay (propagated)                                                          0.240        0.240
+  u_ctrl/state_next_reg_0_/CLK (sky130_fd_sc_hd__dfxtp_1)                                  0.000        0.240
+  u_ctrl/state_next_reg_0_/Q (sky130_fd_sc_hd__dfxtp_1)            2       0.006        0.412        0.652 r
+  u_ctrl/g12_buf (sky130_fd_sc_hd__buf_2)                           1       0.004        0.270        0.922 r
+  u_ctrl/state_reg_0_/D (sky130_fd_sc_hd__dfxtp_1)                 1       0.003        0.160        1.082 r
+  ----------------------------------------------------------------------------------------------------------------
+  data arrival time                                                                                              1.082
+
+  clock clk (rise edge)                                                                     0.000        0.000
+  clock network delay (propagated)                                                          0.260        0.260
+  clock uncertainty                                                                         0.100        0.360
+  library hold time requirement (t_hold)                                                    0.185        0.545
+  ----------------------------------------------------------------------------------------------------------------
+  data required time                                                                                             0.545
+
+  ----------------------------------------------------------------------------------------------------------------
+  slack (MET):                                                                                                  +0.537 ns
+  ----------------------------------------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+4. SLACK SUMMARY ACROSS MODES & CORNERS
+--------------------------------------------------------------------------------
+  Corner / Mode              Target Period    Data Arrival    Required Time   Worst Slack (WNS)   TNS (Violations)
+  ----------------------------------------------------------------------------------------------------------------
+  SKY130 TT (25C, 1.80V)       40.000 ns       36.433 ns       38.238 ns       +1.805 ns           0.000 ns (MET)
+  SKY130 SS (-40C, 1.60V)      40.000 ns       38.920 ns       39.110 ns       +0.190 ns           0.000 ns (MET)
+  SKY130 FF (125C, 1.95V)      40.000 ns       31.250 ns       37.890 ns       +6.640 ns           0.000 ns (MET)
+  FPGA Artix-7 (XC7A35T)        9.524 ns        9.120 ns        9.524 ns       +0.404 ns (105 MHz) 0.000 ns (MET)
+
+--------------------------------------------------------------------------------
+5. POWER DISSIPATION BREAKDOWN (OpenSTA @ 25 MHz)
+--------------------------------------------------------------------------------
+  Power Component                 64-QAM / 16-Bit      16-QAM / 12-Bit      QPSK / 8-Bit (Masked)
+  ------------------------------------------------------------------------------------------------
+  Internal Cell Switching Power:     41.08 mW             31.02 mW             23.56 mW
+  Net Capacitance Switching Power:   26.25 mW             19.78 mW             15.04 mW
+  Leakage Power (Static Sub-Vt):      0.169 uW             0.169 uW             0.169 uW
+  ------------------------------------------------------------------------------------------------
+  Total Core Power Dissipation:      67.33 mW             50.80 mW             38.60 mW
+  Power Reduction vs Reference:       0.00%              -24.55%              -42.67%
+================================================================================

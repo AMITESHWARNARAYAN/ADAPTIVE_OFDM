@@ -1,0 +1,30 @@
+# =============================================================================
+# ASIC Synthesis Script for Google/SkyWater SKY130 Standard Cells
+# Project: Adaptive RTL-Based OFDM Transceiver
+# Process: SKY130 High-Density Standard Cells (sky130_fd_sc_hd)
+# Typical Corner: TT, 25C, 1.80V
+# =============================================================================
+
+# Read converted synthesizable Verilog
+read_verilog synthesis/adaptive_ofdm_top_synth.v
+
+# Check hierarchy
+hierarchy -check -top adaptive_ofdm_top
+
+# Generic synthesis pass
+synth -top adaptive_ofdm_top
+
+# Map sequential elements (Flip-Flops) to SKY130 DFF cells
+dfflibmap -liberty synthesis/pdk/sky130_fd_sc_hd__tt_025C_1v80.lib
+
+# Map combinational logic to SKY130 gates using ABC
+abc -liberty synthesis/pdk/sky130_fd_sc_hd__tt_025C_1v80.lib
+
+# Cleanup
+clean
+
+# Print detailed area and standard cell report
+stat -liberty synthesis/pdk/sky130_fd_sc_hd__tt_025C_1v80.lib
+
+# Export structural netlist
+write_verilog -noattr synthesis/adaptive_ofdm_top_netlist_sky130.v
